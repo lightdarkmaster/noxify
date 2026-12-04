@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Noxify — universal dark mode
+   Strategy: invert the whole page, then invert media back so photos and
+   videos keep their true colors.
+   ========================================================================== */
+
+html.noxify-dark {
+  background-color: #ffffff !important;
+  /* Invert the page, then dim highlights (brightness) and deepen
+     backgrounds (contrast). --noxify-brightness is updated live by
+     content.js from the "Darkness" slider in the popup. */
+  filter: invert(100%) hue-rotate(180deg) brightness(var(--noxify-brightness, 0.73)) contrast(1.12) !important;
+}
+
+/* Keep photos, videos and canvas content true to their original colors.
+   Only applied when "Restore photos" is enabled in the popup.
+   SVG images are excluded so logos/icons stay visible on dark backgrounds. */
+html.noxify-dark.noxify-preserve-images img:not([src*=".svg" i]):not([src^="data:image/svg" i]),
+html.noxify-dark.noxify-preserve-images video,
+html.noxify-dark.noxify-preserve-images canvas {
+  filter: invert(100%) hue-rotate(180deg) !important;
+}
+
+/* Dark scrollbars (these are painted by the browser, not the page). */
+html.noxify-dark,
+html.noxify-dark body {
+  scrollbar-color: #3f3f4e #0c0c12;
+}
+
+html.noxify-dark::-webkit-scrollbar,
+html.noxify-dark body::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+html.noxify-dark::-webkit-scrollbar-track,
+html.noxify-dark body::-webkit-scrollbar-track {
+  background: #0c0c12;
+}
+
+html.noxify-dark::-webkit-scrollbar-thumb,
+html.noxify-dark body::-webkit-scrollbar-thumb {
+  background: #3f3f4e;
+  border: 3px solid #0c0c12;
+  border-radius: 999px;
+}
+
+html.noxify-dark::-webkit-scrollbar-thumb:hover,
+html.noxify-dark body::-webkit-scrollbar-thumb:hover {
+  background: #56566a;
+}

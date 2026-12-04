@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Noxify</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Noxify</h1>
+          <p>Dark mode everywhere</p>
+        </div>
+        <span class="version">v1.0</span>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <div class="row-text">
+            <span class="label">Dark mode</span>
+            <span class="hint" id="globalHint">Enabled on all websites</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="globalToggle" />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div class="row-text">
+            <span class="label">Darkness</span>
+            <span class="hint">Deeper backgrounds, softer highlights</span>
+          </div>
+          <span class="value" id="darknessValue">60%</span>
+        </div>
+        <input
+          class="range"
+          type="range"
+          id="darknessRange"
+          min="0"
+          max="100"
+          step="1"
+          value="60"
+          aria-label="Darkness"
+        />
+      </section>
+
+      <section class="card site" id="siteCard" hidden>
+        <div class="site-head">
+          <span class="site-dot" aria-hidden="true"></span>
+          <span class="site-host" id="siteHost">—</span>
+        </div>
+        <div class="row">
+          <div class="row-text">
+            <span class="label">This site</span>
+            <span class="hint" id="siteHint">—</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="siteToggle" />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+        <button type="button" class="reset" id="resetSite" hidden>Reset this site</button>
+      </section>
+
+      <section class="card unsupported" id="unsupportedCard" hidden>
+        <p>Noxify can’t run on this page. Open a regular website tab to use it.</p>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div class="row-text">
+            <span class="label">Restore photos</span>
+            <span class="hint">Keep images and videos looking normal</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="imagesToggle" />
+            <span class="track"><span class="thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Changes apply instantly</span>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
