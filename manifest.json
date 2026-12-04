@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Noxify — Dark Mode for Every Website",
   "short_name": "Noxify",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Instantly darken every website with a smart color inversion engine. Toggle dark mode globally or per site.",
   "permissions": ["storage", "activeTab"],
   "action": {

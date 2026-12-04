@@ -5,11 +5,16 @@
    ========================================================================== */
 
 html.noxify-dark {
-  background-color: #ffffff !important;
+  background-color: #000000 !important;
+  color-scheme: dark !important;
   /* Invert the page, then dim highlights (brightness) and deepen
      backgrounds (contrast). --noxify-brightness is updated live by
      content.js from the "Darkness" slider in the popup. */
-  filter: invert(100%) hue-rotate(180deg) brightness(var(--noxify-brightness, 0.73)) contrast(1.12) !important;
+  filter: invert(100%) hue-rotate(180deg) brightness(var(--noxify-brightness, 0.35)) contrast(1.2) !important;
+}
+
+html.noxify-dark body {
+  background-color: #000000 !important;
 }
 
 /* Keep photos, videos and canvas content true to their original colors.

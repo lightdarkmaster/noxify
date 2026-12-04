@@ -1,7 +1,7 @@
 /* Noxify — popup controller */
 "use strict";
 
-const DEFAULTS = { enabled: true, preserveImages: true, darkness: 60, sites: {} };
+const DEFAULTS = { enabled: true, preserveImages: true, darkness: 100, sites: {} };
 
 const globalToggle = document.getElementById("globalToggle");
 const siteToggle = document.getElementById("siteToggle");

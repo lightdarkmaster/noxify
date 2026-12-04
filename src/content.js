@@ -4,8 +4,8 @@
 (() => {
   "use strict";
 
-  const DEFAULTS = { enabled: true, preserveImages: true, darkness: 60, sites: {} };
-  const MIN_BRIGHTNESS = 0.55;
+  const DEFAULTS = { enabled: true, preserveImages: true, darkness: 100, sites: {} };
+  const MIN_BRIGHTNESS = 0.35;
   const CLASS_DARK = "noxify-dark";
   const CLASS_IMAGES = "noxify-preserve-images";
 
